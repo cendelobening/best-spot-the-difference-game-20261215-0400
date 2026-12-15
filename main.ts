@@ -1,4 +1,4 @@
-// Twin Postcards of Lantern Harbor — entry program.
+// Twin Postcards: The Lantern Atlas — entry program (v2, four scenes).
 // Copies game/ and screenshots/ into the output directory and writes
 // dossier.json with the kit's buildDossier, byte for byte deterministic.
 import { cpSync, mkdirSync, readdirSync, statSync, writeFileSync, chmodSync } from 'node:fs';
@@ -41,7 +41,7 @@ function main(): void {
   chmodSync(dossierPath, 0o644);
   const shotCount = readdirSync(join(repoDir, 'screenshots')).filter((n) => !n.startsWith('.')).length;
   const gameBytes = statSync(join(repoDir, 'game', 'index.html')).size;
-  console.log(`twin-postcards: copied game/ (${gameBytes} byte index) and ${shotCount} screenshots, dossier ${dossier.length} bytes -> ${outputDir}`);
+  console.log(`lantern-atlas: copied game/ (${gameBytes} byte index) and ${shotCount} screenshots, dossier ${dossier.length} bytes -> ${outputDir}`);
 }
 
 main();
